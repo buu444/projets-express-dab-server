@@ -1,4 +1,4 @@
-# Intégration IA Générative (Gemini) - Architecture "Human-in-the-Loop" 🤖
+# Intégration IA Générative (Gemini) - Architecture "Human-in-the-Loop" 
 
 ## 1. Philosophie : L'IA comme Assistant, pas Décideur
 Dans ce projet, l'IA (Google Gemini) est utilisée pour **analyser** et **suggérer**, mais jamais pour agir unilatéralement. 
