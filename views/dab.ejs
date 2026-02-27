@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2><i class="fas fa-money-bill-wave"></i> Retrait DAB</h2>
+                </div>
+                <div class="card-body">
+                    <form action="/dab" method="POST" class="mb-4">
+                        <div class="mb-3">
+                            <label for="montant" class="form-label">Montant à retirer (€)</label>
+                            <input type="number" class="form-control form-control-lg text-center" id="montant"
+                                name="montant" placeholder="Ex: 120" required min="5" value="<%= montant || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="strategy" class="form-label">Préférence de coupures</label>
+                            <select class="form-select" id="strategy" name="strategy">
+                                <option value="min" <%=(typeof currentStrategy !=='undefined' && currentStrategy==='min'
+                                    ) ? 'selected' : '' %>>Minimiser le nombre de billets</option>
+                                <option value="max" <%=(typeof currentStrategy !=='undefined' && currentStrategy==='max'
+                                    ) ? 'selected' : '' %>>Privilégier les petites coupures</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Valider le retrait</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <% if (result) { %>
+        <h2 style="text-align: center; margin-bottom: 1rem;">Résultat pour <%= montant %> €</h2>
+
+        <div class="dab-result">
+            <% for (const [bill, count] of Object.entries(result.breakdown)) { %>
+                <div class="bill-card">
+                    <div class="bill-value">
+                        <%= bill %> €
+                    </div>
+                    <div class="bill-count">x <%= count %>
+                    </div>
+                </div>
+                <% } %>
+        </div>
+
+        <% if (result.remainder> 0) { %>
+            <div style="margin-top: 2rem; text-align: center; color: var(--error-color);">
+                Attention : Il reste <%= result.remainder %> € non distribuables avec les coupures disponibles.
+            </div>
+            <% } %>
+                <% } %>
+                    </div>
+
+                    <%- include('partials/footer') %>

@@ -1,0 +1,11 @@
+{
+  "u_admin_001": {
+    "Alimentation": 500,
+    "Transport": 200,
+    "Loisirs": 300
+  },
+  "u_user_001": {
+    "Alimentation": 130,
+    "Transport": 150
+  }
+}

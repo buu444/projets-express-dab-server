@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col">
+            <h1 class="display-5 text-primary"><i class="fas fa-shield-alt me-3"></i>Audit & Logs</h1>
+            <p class="lead text-muted">Historique des actions utilisateurs.</p>
+        </div>
+        <div class="col-auto">
+            <form action="/admin/logs/clear" method="POST"
+                onsubmit="return confirm('Êtes-vous sûr de vouloir effacer tout l\'historique ?');">
+                <button class="btn btn-outline-danger">
+                    <i class="fas fa-trash-alt me-2"></i>Effacer l'historique
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm animate__animated animate__fadeInUp">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Action</th>
+                            <th>Utilisateur</th>
+                            <th>IP</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (logs.length===0) { %>
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">Aucun log enregistré.</td>
+                            </tr>
+                            <% } else { %>
+                                <% logs.forEach(log=> { %>
+                                    <tr>
+                                        <td class="text-nowrap"><small>
+                                                <%= new Date(log.timestamp).toLocaleString() %>
+                                            </small></td>
+                                        <td>
+                                            <% if (log.action.includes('SUCCESS')) { %>
+                                                <span class="badge bg-success">
+                                                    <%= log.action %>
+                                                </span>
+                                                <% } else if (log.action.includes('FAILURE') ||
+                                                    log.action.includes('ERROR')) { %>
+                                                    <span class="badge bg-danger">
+                                                        <%= log.action %>
+                                                    </span>
+                                                    <% } else if (log.action.includes('DELETE')) { %>
+                                                        <span class="badge bg-warning text-dark">
+                                                            <%= log.action %>
+                                                        </span>
+                                                        <% } else { %>
+                                                            <span class="badge bg-secondary">
+                                                                <%= log.action %>
+                                                            </span>
+                                                            <% } %>
+                                        </td>
+                                        <td class="fw-bold">
+                                            <%= log.user %>
+                                        </td>
+                                        <td class="text-muted"><small>
+                                                <%= log.ip %>
+                                            </small></td>
+                                        <td><small class="text-muted">
+                                                <%= log.details %>
+                                            </small></td>
+                                    </tr>
+                                    <% }); %>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

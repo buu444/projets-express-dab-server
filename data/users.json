@@ -1,0 +1,28 @@
+[
+    {
+        "id": "u_admin_001",
+        "login": "admin",
+        "password": "$2b$10$o0pEyR01F9yQsWzTCm5VDuZR7Fp.1Z4.R9xlSvsTNcjwtcb2z5Sk.",
+        "role": "admin",
+        "name": "Administrateur",
+        "createdAt": "2026-02-05T12:00:00.000Z"
+    },
+    {
+        "id": "u_user_001",
+        "login": "user",
+        "password": "$2b$10$VzcO8qfnibYV7kB3Y6ls8uuuubVSRipRuXbu7d8MFmDaAXZmEC9n.",
+        "role": "user",
+        "name": "Utilisateur Demo",
+        "createdAt": "2026-02-05T12:00:00.000Z"
+    },
+    {
+        "id": "u_1770322400201",
+        "login": "etudiant.demo@gmail.com",
+        "name": "Étudiant Démo (Mock)",
+        "role": "user",
+        "googleId": "mock_google_id_99999",
+        "avatar": "https://ui-avatars.com/api/?name=Etudiant+Demo&background=0D8ABC&color=fff",
+        "createdAt": "2026-02-05T20:13:20.201Z",
+        "password": null
+    }
+]

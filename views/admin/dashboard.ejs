@@ -1,0 +1,203 @@
+<%- include('../partials/header') %>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-cogs"></i> Administration</h1>
+            <form action="/admin/clear-history" method="POST"
+                onsubmit="return confirm('Êtes-vous sûr de vouloir effacer tout l\'historique ?');">
+                <button class="btn btn-danger"><i class="fas fa-trash"></i> Effacer l'historique</button>
+            </form>
+        </div>
+
+        <!-- Expenses & Stats -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i> Suivi des Dépenses</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h3 class="display-5 fw-bold">
+                            <%= expenseStats.total.toFixed(2) %> €
+                        </h3>
+                        <p class="text-muted">Total des dépenses enregistrées</p>
+                        <a href="/expenses" class="btn btn-outline-primary">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-bolt me-2"></i> Actions Rapides</h5>
+                    </div>
+                    <div class="card-body d-flex justify-content-center align-items-center gap-3">
+                        <a href="/expenses/add" class="btn btn-success btn-lg"><i class="fas fa-plus-circle me-2"></i>
+                            Ajouter Dépense</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Config -->
+        <div class="row mb-5">
+            <!-- Bills Config -->
+            <div class="col-md-12 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Configuration des Coupures</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <% configBills.forEach(bill=> { %>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card h-100 <%= bill.active ? 'border-success' : 'border-secondary' %>">
+                                        <div class="card-body text-center">
+                                            <h3 class="display-6">
+                                                <%= bill.value %> €
+                                            </h3>
+                                            <form action="/admin/toggle-bill" method="POST">
+                                                <input type="hidden" name="value" value="<%= bill.value %>">
+                                                <div class="form-check form-switch d-flex justify-content-center">
+                                                    <input class="form-check-input" type="checkbox" name="active"
+                                                        onchange="this.form.submit()" <%=bill.active ? 'checked' : ''
+                                                        %>>
+                                                </div>
+                                                <span class="badge <%= bill.active ? 'bg-success' : 'bg-secondary' %>">
+                                                    <%= bill.active ? 'Actif' : 'Inactif' %>
+                                                </span>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category & Budget Config -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-info text-dark">
+                        <h5 class="mb-0">Gestion des Catégories</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group mb-3">
+                            <% categories.forEach(cat=> { %>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <%= cat %>
+                                        <form action="/admin/remove-category" method="POST" class="d-inline">
+                                            <input type="hidden" name="category" value="<%= cat %>">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                </li>
+                                <% }); %>
+                        </ul>
+                        <form action="/admin/add-category" method="POST" class="d-flex gap-2">
+                            <input type="text" name="category" class="form-control" placeholder="Nouvelle catégorie"
+                                required>
+                            <button type="submit" class="btn btn-success">Ajouter</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">Gestion des Budgets</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm align-middle">
+                            <tbody>
+                                <% categories.forEach(cat=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= cat %>
+                                        </td>
+                                        <td>
+                                            <form action="/admin/set-budget" method="POST" class="d-flex gap-1">
+                                                <input type="hidden" name="category" value="<%= cat %>">
+                                                <input type="number" name="amount" class="form-control form-control-sm"
+                                                    value="<%= budgets[cat] || '' %>" placeholder="Illimité"
+                                                    style="width: 100px;">
+                                                <button type="submit" class="btn btn-sm btn-primary"><i
+                                                        class="fas fa-save"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Historique des Retraits</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Utilisateur</th>
+                                <th>Montant</th>
+                                <th>Stratégie</th>
+                                <th>Résultat</th>
+                                <th>Détails</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (history.length===0) { %>
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">Aucun historique disponible.</td>
+                                </tr>
+                                <% } else { %>
+                                    <% history.forEach(entry=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= new Date(entry.date).toLocaleString('fr-FR') %>
+                                            </td>
+                                            <td>
+                                                <%= entry.user %>
+                                            </td>
+                                            <td class="fw-bold">
+                                                <%= entry.amount %> €
+                                            </td>
+                                            <td>
+                                                <% if (entry.strategy==='min' ) { %>
+                                                    <span class="badge bg-info text-dark">Minimiser</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-warning text-dark">Petites coupures</span>
+                                                        <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (entry.success) { %>
+                                                    <span class="badge bg-success">Succès</span>
+                                                    <% } else { %>
+                                                        <span class="badge bg-danger">Échec</span>
+                                                        <% } %>
+                                            </td>
+                                            <td>
+                                                <small>
+                                                    <%= JSON.stringify(entry.breakdown || entry.error) %>
+                                                </small>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

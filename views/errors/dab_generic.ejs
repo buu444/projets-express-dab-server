@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+                <div class="card shadow border-danger">
+                    <div class="card-body p-5">
+                        <div class="text-danger mb-4">
+                            <i class="fas fa-times-circle fa-4x"></i>
+                        </div>
+                        <h2 class="card-title text-danger mb-3">
+                            <%= title %>
+                        </h2>
+                        <p class="card-text lead text-muted">
+                            <%= message %>
+                        </p>
+
+                        <% if (typeof remainder !=='undefined' ) { %>
+                            <div class="alert alert-warning mt-3">
+                                <strong>Reste non distribué :</strong>
+                                <%= remainder %> €
+                            </div>
+                            <% } %>
+
+                                <div class="d-grid gap-2 mt-4">
+                                    <a href="/dab" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-undo me-2"></i> Réessayer
+                                    </a>
+                                    <a href="/" class="btn btn-outline-secondary">
+                                        <i class="fas fa-home me-2"></i> Accueil
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

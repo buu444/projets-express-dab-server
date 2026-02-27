@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="<%= typeof theme !== 'undefined' ? theme : 'light' %>">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= typeof title !=='undefined' ? title : 'FinanceOS' %>
+    </title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        [data-bs-theme="dark"] body {
+            background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+            color: #f8f9fa;
+        }
+
+        .hero-section {
+            padding: 100px 0;
+            background: url('/images/hero-bg.svg') no-repeat center center;
+            /* Optional placeholder */
+            background-size: cover;
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+            height: 100%;
+            border-radius: 1rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-text {
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation (Simplified for Landing) -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top mb-0">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line text-primary me-2"></i>FinanceOS
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="/about" class="nav-link text-muted me-4 d-none d-md-block">À propos</a>
+                <% if (user) { %>
+                    <a href="/dashboard" class="btn btn-primary rounded-pill px-4">Mon Espace <i
+                            class="fas fa-arrow-right ms-2"></i></a>
+                    <% } else { %>
+                        <a href="/login" class="btn btn-outline-primary rounded-pill px-4 me-2">Connexion</a>
+                        <a href="/register" class="btn btn-primary rounded-pill px-4">Inscription</a>
+                        <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4">
+                        Vos finances, <br> <span class="brand-text">sous contrôle absolu.</span>
+                    </h1>
+                    <p class="lead text-muted mb-5">
+                        Plus qu'un tableau de bord. Un véritable système d'exploitation pour votre argent.
+                        Budget, Anticipation, et Intelligence Artificielle réunis.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <% if (user) { %>
+                            <a href="/dashboard" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg">
+                                Accéder au Dashboard
+                            </a>
+                            <% } else { %>
+                                <a href="/register" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg">
+                                    Commencer maintenant
+                                </a>
+                                <a href="/login" class="btn btn-outline-secondary btn-lg rounded-pill px-5">
+                                    Démo (Login)
+                                </a>
+                                <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Card 1: AI -->
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm feature-card p-3">
+                        <div class="card-body text-center">
+                            <div class="mb-3 text-primary">
+                                <i class="fas fa-brain fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Assistant IA</h5>
+                            <p class="card-text text-muted small">
+                                "Je dépense trop en Uber ?"<br>
+                                Posez la question, l'IA analyse et structure vos règles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Budget -->
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm feature-card p-3">
+                        <div class="card-body text-center">
+                            <div class="mb-3 text-success">
+                                <i class="fas fa-wallet fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Budget & Règles</h5>
+                            <p class="card-text text-muted small">
+                                Catégorisation automatique et jauges de consommation en temps réel.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Productivity -->
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm feature-card p-3">
+                        <div class="card-body text-center">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-calendar-check fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Gestion du Temps</h5>
+                            <p class="card-text text-muted small">
+                                Liez vos tâches financières à votre Google Calendar et Drive.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4: Simu -->
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm feature-card p-3">
+                        <div class="card-body text-center">
+                            <div class="mb-3 text-info">
+                                <i class="fas fa-chart-line fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Projections</h5>
+                            <p class="card-text text-muted small">
+                                Simulez l'impact d'un achat ou retirez du cash intelligemment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-muted small border-top mt-5">
+        <div class="container">
+            <p class="mb-2">© 2026 FinanceOS. Construit avec Express, EJS & Google Gemini.</p>
+            <a href="/about" class="text-decoration-none text-primary fw-bold">En savoir plus sur l'auteur et le
+                projet</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+    <div class="container mt-5">
+        <div class="alert alert-warning text-center shadow">
+            <h1 class="display-4"><i class="fas fa-coins"></i> Montant Non Distribuable</h1>
+            <p class="lead">
+                <%= message %>
+            </p>
+            <% if (typeof remainder !=='undefined' ) { %>
+                <hr>
+                <p class="mb-0">Reste impossible à distribuer : <strong>
+                        <%= remainder %> €
+                    </strong></p>
+                <% } %>
+                    <a href="/dab" class="btn btn-warning mt-3">Retour au DAB</a>
+        </div>
+    </div>
+    <%- include('../partials/footer') %>

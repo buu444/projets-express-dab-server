@@ -1,0 +1,778 @@
+[
+  {
+    "id": "1771762467376",
+    "timestamp": "2026-02-22T12:14:27.376Z",
+    "user": "system",
+    "action": "AI_ERROR",
+    "details": "You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771762466562",
+    "timestamp": "2026-02-22T12:14:26.562Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: recette de pattes ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771762452464",
+    "timestamp": "2026-02-22T12:14:12.464Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1771762090168",
+    "timestamp": "2026-02-22T12:08:10.168Z",
+    "user": "system",
+    "action": "AI_ERROR",
+    "details": "Request failed with status code 429",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771762089525",
+    "timestamp": "2026-02-22T12:08:09.525Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: recette de pattes ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771762086561",
+    "timestamp": "2026-02-22T12:08:06.561Z",
+    "user": "system",
+    "action": "AI_ERROR",
+    "details": "Request failed with status code 429",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771762085785",
+    "timestamp": "2026-02-22T12:08:05.785Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: recette de pattes ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771761701177",
+    "timestamp": "2026-02-22T12:01:41.177Z",
+    "user": "system",
+    "action": "AI_ERROR",
+    "details": "Request failed with status code 429",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771761700166",
+    "timestamp": "2026-02-22T12:01:40.166Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: recette de pattes ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771761686023",
+    "timestamp": "2026-02-22T12:01:26.023Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1771761513490",
+    "timestamp": "2026-02-22T11:58:33.490Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: genere moi une recette ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760903961",
+    "timestamp": "2026-02-22T11:48:23.961Z",
+    "user": "system",
+    "action": "AI_ERROR",
+    "details": "timeout of 30000ms exceeded",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760873920",
+    "timestamp": "2026-02-22T11:47:53.920Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: Fais-moi un résumé en 5 points clés du livre Le Père Goriot.",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760860378",
+    "timestamp": "2026-02-22T11:47:40.378Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760680768",
+    "timestamp": "2026-02-22T11:44:40.768Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760143266",
+    "timestamp": "2026-02-22T11:35:43.266Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: Fais-moi un résumé en 5 points clés du livre Le Père Goriot.",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760114911",
+    "timestamp": "2026-02-22T11:35:14.911Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771760089730",
+    "timestamp": "2026-02-22T11:34:49.730Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758981876",
+    "timestamp": "2026-02-22T11:16:21.876Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758980114",
+    "timestamp": "2026-02-22T11:16:20.114Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758956211",
+    "timestamp": "2026-02-22T11:15:56.211Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: genere moi une recette ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758713105",
+    "timestamp": "2026-02-22T11:11:53.105Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: genere moi une recette ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758711716",
+    "timestamp": "2026-02-22T11:11:51.716Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: genere moi une recette ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758665124",
+    "timestamp": "2026-02-22T11:11:05.124Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758647840",
+    "timestamp": "2026-02-22T11:10:47.840Z",
+    "user": "Utilisateur Demo",
+    "action": "AI_EXECUTE",
+    "details": "Executed: create_budget",
+    "ip": "::1"
+  },
+  {
+    "id": "1771758639722",
+    "timestamp": "2026-02-22T11:10:39.722Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758630838",
+    "timestamp": "2026-02-22T11:10:30.838Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1771758443828",
+    "timestamp": "2026-02-22T11:07:23.828Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758372853",
+    "timestamp": "2026-02-22T11:06:12.853Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771758356231",
+    "timestamp": "2026-02-22T11:05:56.231Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1771757729329",
+    "timestamp": "2026-02-22T10:55:29.329Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770719495458",
+    "timestamp": "2026-02-10T10:31:35.458Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770426839774",
+    "timestamp": "2026-02-07T01:13:59.774Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770425884772",
+    "timestamp": "2026-02-07T00:58:04.772Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770332214616",
+    "timestamp": "2026-02-05T22:56:54.616Z",
+    "user": "Utilisateur Demo",
+    "action": "BUDGET_UPDATE",
+    "details": "Updated budget for Alimentation to 130€",
+    "ip": "::1"
+  },
+  {
+    "id": "1770332140711",
+    "timestamp": "2026-02-05T22:55:40.711Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770332134501",
+    "timestamp": "2026-02-05T22:55:34.501Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770332130557",
+    "timestamp": "2026-02-05T22:55:30.557Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770332126158",
+    "timestamp": "2026-02-05T22:55:26.158Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770324698656",
+    "timestamp": "2026-02-05T20:51:38.656Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "LOGIN_OAUTH",
+    "details": "Logged in with Google",
+    "ip": "::1"
+  },
+  {
+    "id": "1770324677991",
+    "timestamp": "2026-02-05T20:51:17.991Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770324364817",
+    "timestamp": "2026-02-05T20:46:04.817Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770324346924",
+    "timestamp": "2026-02-05T20:45:46.924Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: uber",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1770324327557",
+    "timestamp": "2026-02-05T20:45:27.557Z",
+    "user": "system",
+    "action": "AI_REQUEST",
+    "details": "Prompt: je une recette et une liste de course ",
+    "ip": "Unknown"
+  },
+  {
+    "id": "1770323905139",
+    "timestamp": "2026-02-05T20:38:25.139Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "LOGIN_OAUTH",
+    "details": "Logged in with Google",
+    "ip": "::1"
+  },
+  {
+    "id": "1770323897879",
+    "timestamp": "2026-02-05T20:38:17.879Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770323839708",
+    "timestamp": "2026-02-05T20:37:19.708Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770323415636",
+    "timestamp": "2026-02-05T20:30:15.640Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770322447175",
+    "timestamp": "2026-02-05T20:14:07.175Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770322439760",
+    "timestamp": "2026-02-05T20:13:59.760Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770322400214",
+    "timestamp": "2026-02-05T20:13:20.214Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "LOGIN_OAUTH",
+    "details": "Logged in with Google",
+    "ip": "::1"
+  },
+  {
+    "id": "1770322400211",
+    "timestamp": "2026-02-05T20:13:20.211Z",
+    "user": "Étudiant Démo (Mock)",
+    "action": "REGISTER_OAUTH",
+    "details": "New Google User Created",
+    "ip": "::1"
+  },
+  {
+    "id": "1770319289694",
+    "timestamp": "2026-02-05T19:21:29.694Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770319182552",
+    "timestamp": "2026-02-05T19:19:42.552Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770319155406",
+    "timestamp": "2026-02-05T19:19:15.406Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770318383101",
+    "timestamp": "2026-02-05T19:06:23.101Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770318047099",
+    "timestamp": "2026-02-05T19:00:47.099Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770317728114",
+    "timestamp": "2026-02-05T18:55:28.114Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770317460027",
+    "timestamp": "2026-02-05T18:51:00.027Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770306177729",
+    "timestamp": "2026-02-05T15:42:57.729Z",
+    "user": "Utilisateur Demo",
+    "action": "BUDGET_UPDATE",
+    "details": "Updated budget for Alimentation to 250€",
+    "ip": "::1"
+  },
+  {
+    "id": "1770305334628",
+    "timestamp": "2026-02-05T15:28:54.628Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770305330590",
+    "timestamp": "2026-02-05T15:28:50.590Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770305141299",
+    "timestamp": "2026-02-05T15:25:41.299Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770305010053",
+    "timestamp": "2026-02-05T15:23:30.053Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770305006429",
+    "timestamp": "2026-02-05T15:23:26.429Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304931750",
+    "timestamp": "2026-02-05T15:22:11.750Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304716702",
+    "timestamp": "2026-02-05T15:18:36.702Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304713475",
+    "timestamp": "2026-02-05T15:18:33.475Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304631025",
+    "timestamp": "2026-02-05T15:17:11.026Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304627337",
+    "timestamp": "2026-02-05T15:17:07.337Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304378702",
+    "timestamp": "2026-02-05T15:12:58.702Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770304374460",
+    "timestamp": "2026-02-05T15:12:54.460Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303903580",
+    "timestamp": "2026-02-05T15:05:03.580Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303899995",
+    "timestamp": "2026-02-05T15:04:59.995Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303811822",
+    "timestamp": "2026-02-05T15:03:31.822Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303438229",
+    "timestamp": "2026-02-05T14:57:18.229Z",
+    "user": "Utilisateur Demo",
+    "action": "TRACKING_LOG",
+    "details": "Logged data for 2026-02-05",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303333220",
+    "timestamp": "2026-02-05T14:55:33.220Z",
+    "user": "Utilisateur Demo",
+    "action": "TRACKING_LOG",
+    "details": "Logged data for 2026-02-05",
+    "ip": "::1"
+  },
+  {
+    "id": "1770303309684",
+    "timestamp": "2026-02-05T14:55:09.684Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302708538",
+    "timestamp": "2026-02-05T14:45:08.538Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302560637",
+    "timestamp": "2026-02-05T14:42:40.637Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302555073",
+    "timestamp": "2026-02-05T14:42:35.073Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302551303",
+    "timestamp": "2026-02-05T14:42:31.303Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302547477",
+    "timestamp": "2026-02-05T14:42:27.477Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770302452527",
+    "timestamp": "2026-02-05T14:40:52.527Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301588061",
+    "timestamp": "2026-02-05T14:26:28.061Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301303446",
+    "timestamp": "2026-02-05T14:21:43.446Z",
+    "user": "admin",
+    "action": "LOGIN_FAILURE",
+    "details": "Invalid credentials",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301237526",
+    "timestamp": "2026-02-05T14:20:37.526Z",
+    "user": "admin",
+    "action": "LOGIN_FAILURE",
+    "details": "Invalid credentials",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301162897",
+    "timestamp": "2026-02-05T14:19:22.897Z",
+    "user": "buu444",
+    "action": "LOGIN_FAILURE",
+    "details": "Invalid credentials",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301137546",
+    "timestamp": "2026-02-05T14:18:57.546Z",
+    "user": "admin",
+    "action": "LOGIN_FAILURE",
+    "details": "Invalid credentials",
+    "ip": "::1"
+  },
+  {
+    "id": "1770301130970",
+    "timestamp": "2026-02-05T14:18:50.970Z",
+    "user": "user",
+    "action": "LOGIN_FAILURE",
+    "details": "Invalid credentials",
+    "ip": "::1"
+  },
+  {
+    "id": "1770300474076",
+    "timestamp": "2026-02-05T14:07:54.076Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770298779209",
+    "timestamp": "2026-02-05T13:39:39.209Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770298773631",
+    "timestamp": "2026-02-05T13:39:33.631Z",
+    "user": "Administrateur",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770298764894",
+    "timestamp": "2026-02-05T13:39:24.894Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770298104534",
+    "timestamp": "2026-02-05T13:28:24.534Z",
+    "user": "Administrateur",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  },
+  {
+    "id": "1770298097260",
+    "timestamp": "2026-02-05T13:28:17.260Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGOUT",
+    "details": "User logged out",
+    "ip": "::1"
+  },
+  {
+    "id": "1770297936556",
+    "timestamp": "2026-02-05T13:25:36.556Z",
+    "user": "Utilisateur Demo",
+    "action": "LOGIN_SUCCESS",
+    "details": "User logged in successfully",
+    "ip": "::1"
+  }
+]

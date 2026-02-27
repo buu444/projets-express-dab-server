@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+            <div class="col-md-5">
+                <div class="card shadow-lg border-0 rounded-3">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-lock fa-3x text-primary mb-3"></i>
+                            <h2 class="fw-bold text-dark">Connexion</h2>
+                            <p class="text-muted">Accédez à votre espace sécurisé</p>
+                        </div>
+
+                        <% if (error) { %>
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <%= error %>
+                            </div>
+                            <% } %>
+
+                                <form action="/login" method="POST">
+                                    <div class="mb-3">
+                                        <label for="login" class="form-label text-secondary small">Identifiant</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0"><i
+                                                    class="fas fa-user text-muted"></i></span>
+                                            <input type="text" class="form-control border-start-0 ps-0 bg-light"
+                                                id="login" name="login" required placeholder="admin ou user">
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="password" class="form-label text-secondary small">Mot de
+                                            passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-end-0"><i
+                                                    class="fas fa-lock text-muted"></i></span>
+                                            <input type="password" class="form-control border-start-0 ps-0 bg-light"
+                                                id="password" name="password" required placeholder="admin ou user">
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid mb-3">
+                                        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                            Se connecter <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Google Login -->
+                                    <div class="d-grid mb-3">
+                                        <a href="/auth/google" class="btn btn-outline-dark btn-lg fw-bold">
+                                            <img src="https://www.google.com/favicon.ico" alt="Google" width="20"
+                                                class="me-2">
+                                            Continuer avec Google
+                                        </a>
+                                    </div>
+
+                                    <div class="text-center mt-4">
+                                        <span class="text-muted">Pas encore de compte ?</span>
+                                        <a href="/register" class="text-decoration-none fw-bold">Créer un compte</a>
+                                    </div>
+                                </form>
+                    </div>
+                    <div class="card-footer bg-light text-center py-3 border-0">
+                        <small class="text-muted">Projet Express DAB &copy; 2026</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

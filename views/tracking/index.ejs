@@ -1,0 +1,264 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col-md-8">
+            <h1 class="display-5 text-primary"><i class="fas fa-brain me-3"></i>Journal de Bord</h1>
+            <p class="lead text-muted">Suivez votre état d'esprit et vos habitudes.</p>
+        </div>
+        <div class="col-md-4 text-md-end pt-3">
+            <a href="/tracking/correlations" class="btn btn-info text-white fw-bold shadow-sm">
+                <i class="fas fa-chart-pie me-2"></i>Voir les Corrélations D3.js
+            </a>
+        </div>
+    </div>
+
+    <!-- Addictions / Streaks Cards -->
+    <div class="row mb-5 animate__animated animate__fadeInUp">
+        <div class="col-md-6">
+            <div class="card bg-gradient-dark text-white shadow h-100" style="background-color: #343a40;">
+                <div class="card-body text-center">
+                    <i class="fas fa-smoking-ban fa-3x mb-3 text-warning"></i>
+                    <h3 class="fw-bold">0 Tabac</h3>
+                    <h1 class="display-3 fw-bold text-success">
+                        <%= streaks.tobacco %>
+                    </h1>
+                    <p>Jours consécutifs</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-gradient-primary text-white shadow h-100" style="background-color: #0d6efd;">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt fa-3x mb-3 text-info"></i>
+                    <h3 class="fw-bold">NoFap</h3>
+                    <h1 class="display-3 fw-bold text-white">
+                        <%= streaks.porn %>
+                    </h1>
+                    <p>Jours consécutifs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Prediction Widget -->
+        <div class="col-12 mb-4 animate__animated animate__fadeIn">
+            <div class="card border-info shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="p-3 bg-info bg-opacity-10 rounded-circle me-3">
+                            <i class="fas fa-crystal-ball fa-2x text-info"></i>
+                        </div>
+                        <div>
+                            <h5 class="card-title fw-bold">Prédictions de l'IA</h5>
+                            <div id="prediction-content">
+                                <span class="spinner-border spinner-border-sm text-muted" role="status"></span>
+                                Chargement...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Form -->
+        <div class="col-lg-5 mb-4 animate__animated animate__fadeInLeft">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="card-title fw-bold m-0"><i class="fas fa-pen-fancy me-2"></i>Check-in Quotidien</h5>
+                </div>
+                <div class="card-body">
+                    <form id="trackingForm">
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" name="date" class="form-control" value="<%= today %>" required>
+                        </div>
+
+                        <h6 class="text-muted mt-4 mb-3">État Mental (1-10)</h6>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <label class="small text-muted">Énergie</label>
+                                <input type="number" name="energy" class="form-control" min="1" max="10" value="5">
+                            </div>
+                            <div class="col-4">
+                                <label class="small text-muted">Motivation</label>
+                                <input type="number" name="motivation" class="form-control" min="1" max="10" value="5">
+                            </div>
+                            <div class="col-4">
+                                <label class="small text-muted">Discipline</label>
+                                <input type="number" name="discipline" class="form-control" min="1" max="10" value="5">
+                            </div>
+                        </div>
+
+                        <div class="mb-3 mt-3">
+                            <label class="form-label">Humeur Globale</label>
+                            <select name="mood" class="form-select">
+                                <option value="Excellent">Excellent 🤩</option>
+                                <option value="Bien">Bien 🙂</option>
+                                <option value="Neutre" selected>Neutre 😐</option>
+                                <option value="Fatigué">Fatigué 🥱</option>
+                                <option value="Anxieux">Anxieux 😰</option>
+                                <option value="Déprimé">Déprimé 😞</option>
+                            </select>
+                        </div>
+
+                        <h6 class="text-muted mt-4 mb-3">Addictions / Habitudes</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Temps d'Écran (minutes)</label>
+                            <input type="number" name="screenTime" class="form-control" placeholder="ex: 120" value="0">
+                            <small class="text-muted">Impact si > 240 min (4h)</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Cigarettes fumées</label>
+                            <input type="number" name="tobacco" class="form-control" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Fréquence PMO (Pornographie/Masturbation)</label>
+                            <input type="number" name="porn" class="form-control" value="0" min="0">
+                            <small class="text-muted">Nombre de fois aujourd'hui</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold mt-2">
+                            <span id="btn-spinner" class="spinner-border spinner-border-sm d-none me-2"></span>
+                            Enregistrer
+                        </button>
+                        <div id="form-msg" class="mt-2 text-center small"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="col-lg-7 mb-4 animate__animated animate__fadeInRight">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="card-title fw-bold m-0"><i class="fas fa-history me-2"></i>Historique Récent</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>État</th>
+                                <th>Addictions</th>
+                                <th>Humeur</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <% logs.forEach(log=> { %>
+                                <tr>
+                                    <td>
+                                        <%= new Date(log.date).toLocaleDateString() %>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">⚡ <%= log.energy %></span>
+                                        <span class="badge bg-light text-dark border">🔥 <%= log.motivation %></span>
+                                        <span class="badge bg-light text-dark border">🛡️ <%= log.discipline %></span>
+                                    </td>
+                                    <td>
+                                        <% if(log.addictions.tobacco> 0) { %> 🚬 <%= log.addictions.tobacco %>
+                                                <% } %>
+                                                    <% if(log.addictions.porn> 0) { %> 🔞 <%= log.addictions.porn %>x <%
+                                                                } else { %> ✅ <% } %>
+                                                                    <% if(log.addictions.screenTime> 0) { %> 📱 <%=
+                                                                            Math.round(log.addictions.screenTime/60) %>h
+                                                                            <% } %>
+                                    </td>
+                                    <td>
+                                        <%= log.mood %>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fetch Prediction on Load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/tracking/api/predict');
+                const data = await res.json();
+
+                const html = `
+                <div class="mb-1">
+                    <span class="badge bg-info me-2">Énergie ${data.energy}/10</span>
+                    <span class="badge bg-primary me-2">Motivation ${data.motivation}/10</span>
+                    <span class="badge bg-secondary">${data.mood}</span>
+                </div>
+                <small class="text-muted"><i class="fas fa-quote-left me-1"></i>${data.interpretation}</small>
+            `;
+                document.getElementById('prediction-content').innerHTML = html;
+            } catch (e) {
+                document.getElementById('prediction-content').innerText = "Indisponible.";
+            }
+        });
+
+        // Handle Form Submit AJAX
+        document.getElementById('trackingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const spinner = document.getElementById('btn-spinner');
+            const msg = document.getElementById('form-msg');
+
+            btn.disabled = true;
+            spinner.classList.remove('d-none');
+            msg.innerHTML = '';
+
+            const formData = new FormData(e.target);
+            const jsonData = {};
+            formData.forEach((value, key) => jsonData[key] = value);
+
+            try {
+                const res = await fetch('/tracking/api/log', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(jsonData)
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    msg.classList.add('text-success');
+                    msg.innerText = "Sauvegardé !";
+
+                    // Prepend to table
+                    const log = result.entry;
+                    const row = document.createElement('tr');
+                    row.className = "animate__animated animate__flash";
+                    row.innerHTML = `
+                    <td>${new Date(log.date).toLocaleDateString()}</td>
+                    <td>
+                        <span class="badge bg-light text-dark border">⚡ ${log.energy}</span>
+                        <span class="badge bg-light text-dark border">🔥 ${log.motivation}</span>
+                        <span class="badge bg-light text-dark border">🛡️ ${log.discipline}</span>
+                    </td>
+                    <td>
+                        ${log.addictions.tobacco > 0 ? '🚬 ' + log.addictions.tobacco : ''}
+                        ${log.addictions.porn > 0 ? '🔞 ' + log.addictions.porn + 'x' : '✅'}
+                        ${log.addictions.screenTime > 0 ? '📱 ' + Math.round(log.addictions.screenTime / 60) + 'h' : ''}
+                    </td>
+                    <td>${log.mood}</td>
+                `;
+                    const tbody = document.getElementById('historyBody');
+                    tbody.insertBefore(row, tbody.firstChild);
+
+                } else {
+                    msg.classList.add('text-danger');
+                    msg.innerText = "Erreur.";
+                }
+
+            } catch (e) {
+                msg.classList.add('text-danger');
+                msg.innerText = "Erreur réseau.";
+            } finally {
+                btn.disabled = false;
+                spinner.classList.add('d-none');
+                setTimeout(() => msg.innerText = '', 3000);
+            }
+        });
+    </script>
+
+    <%- include('../partials/footer') %>

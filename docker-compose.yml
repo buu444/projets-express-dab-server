@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - AI_SERVICE_URL=http://ai-forecast:5000
+      - OLLAMA_URL=http://host.docker.internal:11434
+    depends_on:
+      - ai-forecast
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  ai-forecast:
+    build: ./ai_service
+    ports:
+      - "5000:5000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5000

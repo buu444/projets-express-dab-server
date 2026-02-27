@@ -1,0 +1,32 @@
+{
+    "bills": [
+        {
+            "value": 500,
+            "active": true
+        },
+        {
+            "value": 200,
+            "active": true
+        },
+        {
+            "value": 100,
+            "active": true
+        },
+        {
+            "value": 50,
+            "active": true
+        },
+        {
+            "value": 20,
+            "active": true
+        },
+        {
+            "value": 10,
+            "active": true
+        },
+        {
+            "value": 5,
+            "active": true
+        }
+    ]
+}

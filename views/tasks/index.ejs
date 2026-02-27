@@ -1,0 +1,357 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col-md-8">
+            <h1 class="display-5 text-primary"><i class="fas fa-tasks me-3"></i>Mes Tâches</h1>
+            <p class="lead text-muted">Gérez votre productivité et suivez votre temps.</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+                <i class="fas fa-plus me-2"></i>Nouvelle Tâche
+            </button>
+        </div>
+    </div>
+
+    <!-- KPIs Cards -->
+    <div class="row mb-4 animate__animated animate__fadeInUp">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-bullseye fa-2x text-primary mb-2"></i>
+                    <h6 class="text-muted">Focus</h6>
+                    <h2 class="fw-bold">
+                        <%= kpis.focus %>%
+                    </h2>
+                    <small class="text-muted">Temps sur priorités</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                    <h6 class="text-muted">Complétion</h6>
+                    <h2 class="fw-bold">
+                        <%= kpis.completionRate %>%
+                    </h2>
+                    <small class="text-muted">Tâches terminées</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-fire fa-2x text-warning mb-2"></i>
+                    <h6 class="text-muted">Régularité</h6>
+                    <h2 class="fw-bold">
+                        <%= kpis.streak %>/7
+                    </h2>
+                    <small class="text-muted">Jours actifs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="btn-group" role="group">
+                <a href="/tasks?filter=all"
+                    class="btn btn-sm <%= filter === 'all' ? 'btn-primary' : 'btn-outline-primary' %>">Toutes</a>
+                <a href="/tasks?filter=todo"
+                    class="btn btn-sm <%= filter === 'todo' ? 'btn-primary' : 'btn-outline-primary' %>">À faire</a>
+                <a href="/tasks?filter=in-progress"
+                    class="btn btn-sm <%= filter === 'in-progress' ? 'btn-primary' : 'btn-outline-primary' %>">En
+                    cours</a>
+                <a href="/tasks?filter=done"
+                    class="btn btn-sm <%= filter === 'done' ? 'btn-primary' : 'btn-outline-primary' %>">Terminées</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasks Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tâche</th>
+                                <th>Priorité</th>
+                                <th>Deadline</th>
+                                <th>Temps</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (tasks.length===0) { %>
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        Aucune tâche. Créez-en une pour commencer !
+                                    </td>
+                                </tr>
+                                <% } else { %>
+                                    <% tasks.forEach(task=> { %>
+                                        <tr>
+                                            <td>
+                                                <strong>
+                                                    <%= task.title %>
+                                                </strong>
+                                                <% if (task.description) { %>
+                                                    <br><small class="text-muted">
+                                                        <%= task.description %>
+                                                    </small>
+                                                    <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (task.priority==='high' ) { %>
+                                                    <span class="badge bg-danger">Haute</span>
+                                                    <% } else if (task.priority==='medium' ) { %>
+                                                        <span class="badge bg-warning">Moyenne</span>
+                                                        <% } else { %>
+                                                            <span class="badge bg-secondary">Basse</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <% if (task.deadline) { %>
+                                                    <%= new Date(task.deadline).toLocaleDateString() %>
+                                                        <% } else { %>
+                                                            <span class="text-muted">-</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <%= task.timeSpent || 0 %> min
+                                            </td>
+                                            <td>
+                                                <% if (task.status==='done' ) { %>
+                                                    <span class="badge bg-success">Terminée</span>
+                                                    <% } else if (task.status==='in-progress' ) { %>
+                                                        <span class="badge bg-info">En cours</span>
+                                                        <% } else { %>
+                                                            <span class="badge bg-light text-dark">À faire</span>
+                                                            <% } %>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                    onclick="openLogTimeModal('<%= task.id %>')">
+                                                    <i class="fas fa-clock"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-secondary"
+                                                    onclick="openEditModal('<%= task.id %>')">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-success"
+                                                    onclick="openCalendarModal('<%= task.id %>')"
+                                                    title="Ajouter au calendrier">
+                                                    <i class="fas fa-calendar-plus"></i>
+                                                </button>
+                                                <form action="/tasks/delete" method="POST" style="display: inline;">
+                                                    <input type="hidden" name="taskId" value="<%= task.id %>">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Supprimer cette tâche ?')">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div class="modal fade" id="createTaskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="/tasks/create" method="POST">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Nouvelle Tâche</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Titre *</label>
+                            <input type="text" name="title" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Priorité</label>
+                            <select name="priority" class="form-select">
+                                <option value="low">Basse</option>
+                                <option value="medium" selected>Moyenne</option>
+                                <option value="high">Haute</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deadline</label>
+                            <input type="date" name="deadline" class="form-control">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Créer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal fade" id="editTaskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="/tasks/update" method="POST">
+                    <input type="hidden" name="taskId" id="edit-taskId">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Modifier la Tâche</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Titre *</label>
+                            <input type="text" name="title" id="edit-title" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" id="edit-description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Priorité</label>
+                            <select name="priority" id="edit-priority" class="form-select">
+                                <option value="low">Basse</option>
+                                <option value="medium">Moyenne</option>
+                                <option value="high">Haute</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deadline</label>
+                            <input type="date" name="deadline" id="edit-deadline" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Statut</label>
+                            <select name="status" id="edit-status" class="form-select">
+                                <option value="todo">À faire</option>
+                                <option value="in-progress">En cours</option>
+                                <option value="done">Terminée</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Time Modal -->
+    <div class="modal fade" id="logTimeModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="/tasks/log-time" method="POST">
+                    <input type="hidden" name="taskId" id="log-taskId">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Logger du Temps</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong id="log-taskTitle"></strong></p>
+                        <div class="mb-3">
+                            <label class="form-label">Durée (minutes) *</label>
+                            <input type="number" name="duration" class="form-control" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Note</label>
+                            <textarea name="note" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store tasks in a global variable for safer access
+        const globalTasks = <% - JSON.stringify(tasks) %>;
+
+        function openEditModal(taskId) {
+            const task = globalTasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            document.getElementById('edit-taskId').value = task.id;
+            document.getElementById('edit-title').value = task.title;
+            document.getElementById('edit-description').value = task.description || '';
+            document.getElementById('edit-priority').value = task.priority;
+            document.getElementById('edit-deadline').value = task.deadline || '';
+            document.getElementById('edit-status').value = task.status;
+            new bootstrap.Modal(document.getElementById('editTaskModal')).show();
+        }
+
+        document.getElementById('log-taskId').value = taskId;
+        document.getElementById('log-taskTitle').innerText = task.title;
+        new bootstrap.Modal(document.getElementById('logTimeModal')).show();
+        }
+
+        function openCalendarModal(taskId) {
+            const task = globalTasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            document.getElementById('cal-taskId').value = taskId;
+            document.getElementById('cal-taskTitle').innerText = task.title;
+            // Default date: Deadline or Today
+            document.getElementById('cal-date').value = task.deadline || new Date().toISOString().split('T')[0];
+            new bootstrap.Modal(document.getElementById('addToCalendarModal')).show();
+        }
+    </script>
+
+    <!-- Add to Calendar Modal -->
+    <div class="modal fade" id="addToCalendarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="/tasks/add-to-calendar" method="POST">
+                    <input type="hidden" name="taskId" id="cal-taskId">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-calendar-plus me-2"></i>Planifier</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Planifier la tâche : <strong id="cal-taskTitle"></strong></p>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" name="date" id="cal-date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Heure Début</label>
+                                <input type="time" name="startTime" class="form-control" value="09:00" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Durée (minutes)</label>
+                            <input type="number" name="duration" class="form-control" value="60" min="15" step="15">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-success">Ajouter au Google Calendar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,129 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col">
+            <h1 class="display-5 text-primary"><i class="fas fa-chart-line me-3"></i>Simulateur Financier</h1>
+            <p class="lead text-muted">Testez l'impact de vos futurs achats.</p>
+        </div>
+    </div>
+
+    <div class="row animate__animated animate__fadeInUp">
+        <!-- Formulaire -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="card-title fw-bold mb-0">Scénario</h5>
+                </div>
+                <div class="card-body">
+                    <form action="/simulation/calc" method="POST">
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Montant (€)</label>
+                            <input type="number" step="0.01" class="form-control" id="amount" name="amount"
+                                value="<%= typeof input != 'undefined' ? input.amount : '' %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="type" class="form-label">Fréquence</label>
+                            <select class="form-select" id="type" name="type">
+                                <option value="one-time" <%=typeof input !='undefined' && input.type==='one-time'
+                                    ? 'selected' : '' %>>Dépense Ponctuelle</option>
+                                <option value="recurring" <%=typeof input !='undefined' && input.type==='recurring'
+                                    ? 'selected' : '' %>>Dépense Mensuelle (Abon.)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="startMonth" class="form-label">Début (Mois +X)</label>
+                            <input type="number" min="1" max="12" class="form-control" id="startMonth" name="startMonth"
+                                value="<%= typeof input != 'undefined' ? input.startMonth : '1' %>" required>
+                            <div class="form-text">1 = Le mois prochain</div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-calculator me-2"></i>Simuler
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <% if (typeof baselineAvg !=='undefined' ) { %>
+                <div class="alert alert-info mt-3 shadow-sm border-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Basé sur votre moyenne historique de <strong>
+                        <%= baselineAvg.toFixed(2) %> € / mois
+                    </strong>.
+                </div>
+                <% } %>
+        </div>
+
+        <!-- Résultats -->
+        <div class="col-md-8">
+            <% if (typeof result !=='undefined' && result) { %>
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Projection sur 12 Mois</h5>
+                        <p class="text-muted">Comparaison : Sans dépense vs. Avec Scénario</p>
+
+                        <div style="height: 300px;">
+                            <!-- Simple CSS Bar Chart for visualization without external JS lib for now, or use Chart.js via CDN -->
+                            <canvas id="simChart"></canvas>
+                        </div>
+
+                        <div class="mt-4 text-center">
+                            <h3 class="fw-bold <%= result.difference > 0 ? 'text-danger' : 'text-success' %>">
+                                Impact Total : +<%= result.difference %> €
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CDN Chart.js -->
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script>
+                    const ctx = document.getElementById('simChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: <% - JSON.stringify(result.labels) %>,
+                            datasets: [{
+                                label: 'Projection Actuelle (Cumul)',
+                                data: <% - JSON.stringify(result.baseline) %>,
+                                borderColor: '#0d6efd', // Bootstrap Primary
+                                tension: 0.3,
+                                fill: false
+                            }, {
+                                label: 'Avec Scénario (Cumul)',
+                                data: <% - JSON.stringify(result.simulated) %>,
+                                borderColor: '#dc3545', // Bootstrap Danger
+                                borderDash: [5, 5],
+                                tension: 0.3,
+                                fill: false
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        }
+                    });
+                </script>
+                <% } else if (typeof error !=='undefined' ) { %>
+                    <div class="alert alert-warning">
+                        <%= error %>
+                    </div>
+                    <% } else { %>
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-chart-area fa-4x mb-3 text-secondary opacity-25"></i>
+                            <h3>Lancez une simulation</h3>
+                            <p>Configurez un scénario à gauche pour voir l'impact sur vos finances.</p>
+                        </div>
+                        <% } %>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4">
+        <div class="col-md-10 mx-auto">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-6 text-primary"><i class="fas fa-chart-line me-3"></i>Mental vs Finance</h1>
+                    <p class="text-muted">Analyse de l'impact de votre état d'esprit sur votre comportement financier.
+                    </p>
+                </div>
+                <a href="/tracking" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour au journal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10 mx-auto">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom-0 py-3">
+                    <h5 class="mb-0"><i class="fas fa-microscope me-2 text-info"></i>Graphique de Corrélation Multi-axes
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="correlation-chart" class="text-center" style="min-height: 400px; width: 100%;">
+                        <!-- D3 Chart will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted text-uppercase small scroll-indicator fw-bold">Analyse IA</h6>
+                            <p id="ai-insight" class="mb-0 italic text-secondary">Chargement de l'analyse
+                                comportementale...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted text-uppercase small fw-bold">Légende</h6>
+                            <div class="d-flex gap-3 mt-2">
+                                <span><i class="fas fa-circle text-primary me-1"></i> Humeur</span>
+                                <span><i class="fas fa-circle text-warning me-1"></i> Énergie</span>
+                                <span><i class="fas fa-square text-danger opacity-50 me-1"></i> Dépenses (€)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raw data for JS -->
+    <script id="merged-data" type="application/json">
+    <%- data %>
+</script>
+
+    <script src="/js/correlations.js"></script>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,104 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col">
+            <h1 class="display-5 text-primary"><i class="fas fa-magic me-3"></i>
+                <%= title %>
+            </h1>
+            <p class="lead text-muted">Automatisez le classement de vos dépenses.</p>
+        </div>
+    </div>
+
+    <div class="row animate__animated animate__fadeInUp">
+        <!-- Add Rule Form -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="card-title fw-bold mb-0">Nouvelle Règle</h5>
+                </div>
+                <div class="card-body">
+                    <form action="/rules/add" method="POST">
+                        <div class="mb-3">
+                            <label for="keyword" class="form-label">Si la description contient...</label>
+                            <input type="text" class="form-control" id="keyword" name="keyword" placeholder="ex: Uber"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Classer dans...</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <% categories.forEach(cat=> { %>
+                                    <option value="<%= cat %>">
+                                        <%= cat %>
+                                    </option>
+                                    <% }); %>
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus-circle me-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3 border-0 shadow-sm">
+                <i class="fas fa-lightbulb me-2"></i>
+                <small>Les règles sont insensibles à la casse ("Uber" fonctionnera pour "UBER", "uber", etc.).</small>
+            </div>
+        </div>
+
+        <!-- Rules List -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="card-title fw-bold mb-0">Règles Actives</h5>
+                    <span class="badge bg-primary rounded-pill">
+                        <%= rules.length %>
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mot-clé</th>
+                                <th>Catégorie</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (rules.length===0) { %>
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">
+                                        Aucune règle définie.
+                                    </td>
+                                </tr>
+                                <% } else { %>
+                                    <% rules.forEach(rule=> { %>
+                                        <tr>
+                                            <td><span class="fw-bold text-dark">
+                                                    <%= rule.keyword %>
+                                                </span></td>
+                                            <td><span class="badge bg-secondary">
+                                                    <%= rule.category %>
+                                                </span></td>
+                                            <td class="text-end">
+                                                <form action="/rules/delete" method="POST" class="d-inline">
+                                                    <input type="hidden" name="keyword" value="<%= rule.keyword %>">
+                                                    <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger border-0">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        <% }); %>
+                                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

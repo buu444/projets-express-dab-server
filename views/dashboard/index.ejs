@@ -1,0 +1,219 @@
+<%- include('../partials/header') %>
+
+    <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col-md-12">
+            <h1 class="display-5 text-primary"><i class="fas fa-chart-line me-3"></i>Tableau de Bord</h1>
+            <p class="lead text-muted">Vue d'ensemble de votre situation financière et personnelle.</p>
+        </div>
+    </div>
+
+    <!-- Global Life Score -->
+    <div class="row mb-4 animate__animated animate__fadeInUp">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-gradient-primary text-white">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-star fa-3x mb-3"></i>
+                    <h2 class="fw-bold">Score de Vie Global</h2>
+                    <h1 class="display-1 fw-bold">
+                        <%= globalScore.globalScore %>/100
+                    </h1>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <i class="fas fa-wallet fa-2x mb-2"></i>
+                            <h5>Finance: <%= globalScore.breakdown.financial %>/100</h5>
+                            <small class="opacity-75">(40% du total)</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-brain fa-2x mb-2"></i>
+                            <h5>Mental: <%= globalScore.breakdown.mental %>/100</h5>
+                            <small class="opacity-75">(30% du total)</small>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="fas fa-tasks fa-2x mb-2"></i>
+                            <h5>Productivité: <%= globalScore.breakdown.productivity %>/100</h5>
+                            <small class="opacity-75">(30% du total)</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Dépenses du Mois</h6>
+                            <h2 class="fw-bold mb-0">
+                                <%= kpis.spent %> €
+                            </h2>
+                        </div>
+                        <i class="fas fa-euro-sign fa-2x opacity-50"></i>
+                    </div>
+                    <small class="opacity-75">Sur <%= kpis.budget %> € budgétés</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Reste à Vivre</h6>
+                            <h2 class="fw-bold mb-0">
+                                <%= kpis.remaining %> €
+                            </h2>
+                        </div>
+                        <i class="fas fa-wallet fa-2x opacity-50"></i>
+                    </div>
+                    <small class="opacity-75">Sur un budget de <%= kpis.budget %> €</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Projection Fin de Mois</h6>
+                            <h2 class="fw-bold mb-0">
+                                <% if (projection && projection.projectedTotal) { %>
+                                    ~<%= (projection.projectedTotal / 12).toFixed(0) %> €
+                                        <% } else { %>
+                                            --
+                                            <% } %>
+                            </h2>
+                        </div>
+                        <i class="fas fa-chart-line fa-2x opacity-50"></i>
+                    </div>
+                    <small class="opacity-75">Estimation IA</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 bg-warning text-dark">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-dark-50 text-uppercase mb-2">Retraits DAB</h6>
+                            <h2 class="fw-bold mb-0">
+                                <%= kpis.dabCount %>
+                            </h2>
+                        </div>
+                        <i class="fas fa-money-bill-wave fa-2x opacity-50"></i>
+                    </div>
+                    <small class="opacity-75">Ce mois-ci</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Alerts -->
+    <% if (correlations && correlations.length> 0) { %>
+        <div class="row mb-4 animate__animated animate__fadeIn">
+            <div class="col-12">
+                <div class="card border-warning shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Alertes IA</h5>
+                    </div>
+                    <div class="card-body">
+                        <% correlations.forEach(corr=> { %>
+                            <div class="alert alert-<%= corr.type %> mb-2">
+                                <%= corr.message %>
+                            </div>
+                            <% }); %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% } %>
+
+            <!-- Budget Progress -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3 border-0">
+                            <h5 class="card-title fw-bold m-0"><i class="fas fa-chart-bar me-2"></i>Progression
+                                Budgétaire</h5>
+                        </div>
+                        <div class="card-body">
+                            <% if (budgetProgress.length===0) { %>
+                                <p class="text-muted text-center">Aucun budget défini pour ce mois.</p>
+                                <% } else { %>
+                                    <% budgetProgress.forEach(cat=> { %>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="fw-bold">
+                                                    <%= cat.category %>
+                                                </span>
+                                                <span class="text-muted">
+                                                    <%= cat.spent %> € / <%= cat.limit %> €
+                                                </span>
+                                            </div>
+                                            <div class="progress" style="height: 25px;">
+                                                <div class="progress-bar <%= cat.percentage > 90 ? 'bg-danger' : cat.percentage > 70 ? 'bg-warning' : 'bg-success' %>"
+                                                    role="progressbar"
+                                                    style="width: <%= Math.min(cat.percentage, 100) %>%">
+                                                    <%= cat.percentage.toFixed(0) %>%
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <% }); %>
+                                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Expenses -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3 border-0">
+                            <h5 class="card-title fw-bold m-0"><i class="fas fa-history me-2"></i>Dépenses Récentes</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Catégorie</th>
+                                        <th>Montant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (recentExpenses.length===0) { %>
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-3">Aucune dépense récente.
+                                            </td>
+                                        </tr>
+                                        <% } else { %>
+                                            <% recentExpenses.forEach(exp=> { %>
+                                                <tr>
+                                                    <td>
+                                                        <%= new Date(exp.date).toLocaleDateString() %>
+                                                    </td>
+                                                    <td>
+                                                        <%= exp.description %>
+                                                    </td>
+                                                    <td><span class="badge bg-secondary">
+                                                            <%= exp.category %>
+                                                        </span></td>
+                                                    <td class="fw-bold">
+                                                        <%= exp.amount %> €
+                                                    </td>
+                                                </tr>
+                                                <% }); %>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('../partials/footer') %>

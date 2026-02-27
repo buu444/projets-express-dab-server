@@ -1,0 +1,43 @@
+[
+  {
+    "id": "1770297870610",
+    "date": "2026-02-05T13:24:30.610Z",
+    "user": "Utilisateur Demo",
+    "amount": 90,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "20": 2,
+      "50": 1
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770297860299",
+    "date": "2026-02-05T13:24:20.299Z",
+    "user": "Utilisateur Demo",
+    "amount": 90,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "20": 2,
+      "50": 1
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770297844039",
+    "date": "2026-02-05T13:24:04.039Z",
+    "user": "Utilisateur Demo",
+    "amount": 200,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "200": 1
+    },
+    "remainder": 0,
+    "error": null
+  }
+]

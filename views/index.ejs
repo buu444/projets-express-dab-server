@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-4">La distribution de billets <span
+                        class="text-primary">réinventée</span>.</h1>
+                <p class="lead text-muted mb-5">
+                    Une expérience bancaire fluide, sécurisée et intelligente. Gérez vos retraits avec précision grâce à
+                    nos algorithmes de répartition avancés.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="/dab" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="fas fa-wallet me-2"></i> Accéder au DAB
+                    </a>
+                    <% if (!user) { %>
+                        <a href="/login" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-user me-2"></i> Connexion
+                        </a>
+                        <% } %>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card bg-primary text-white p-4 shadow-lg"
+                    style="background: linear-gradient(135deg, #0d6efd 0%, #00d2ff 100%);">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-money-check-alt fa-5x mb-4 text-white-50"></i>
+                        <h3>Service Disponible 24/7</h3>
+                        <p class="text-white-50">Sécurité maximale et rapidité garantie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row mt-5 pt-5 g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-cogs fa-3x"></i>
+                        </div>
+                        <h5>Stratégies Intelligentes</h5>
+                        <p class="text-muted">Choisissez comment vous voulez vos billets : minimiser le nombre ou
+                            privilégier la monnaie.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="text-success mb-3">
+                            <i class="fas fa-shield-alt fa-3x"></i>
+                        </div>
+                        <h5>Sécurité Avancée</h5>
+                        <p class="text-muted">Authentification forte et traçabilité complète de toutes les opérations
+                            via notre historique sécurisé.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-3">
+                    <div class="card-body">
+                        <div class="text-info mb-3">
+                            <i class="fas fa-history fa-3x"></i>
+                        </div>
+                        <h5>Historique Détaillé</h5>
+                        <p class="text-muted">Suivez toutes vos transactions en temps réel avec un journal d'activité
+                            complet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

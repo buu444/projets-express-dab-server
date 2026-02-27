@@ -1,0 +1,30 @@
+{
+    "u_admin_001": [
+        {
+            "keyword": "uber",
+            "category": "Transport"
+        },
+        {
+            "keyword": "auchan",
+            "category": "Alimentation"
+        },
+        {
+            "keyword": "netflix",
+            "category": "Loisirs"
+        }
+    ],
+    "u_user_001": [
+        {
+            "keyword": "sncf",
+            "category": "Transport"
+        },
+        {
+            "keyword": "carrefour",
+            "category": "Alimentation"
+        },
+        {
+            "keyword": "spotify",
+            "category": "Loisirs"
+        }
+    ]
+}

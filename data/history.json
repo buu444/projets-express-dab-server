@@ -1,0 +1,85 @@
+[
+  {
+    "id": "1770251268832",
+    "date": "2026-02-05T00:27:48.832Z",
+    "user": "Utilisateur",
+    "amount": 290,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "20": 2,
+      "50": 1,
+      "200": 1
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770251256782",
+    "date": "2026-02-05T00:27:36.782Z",
+    "user": "Utilisateur",
+    "amount": 290,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "20": 2,
+      "50": 1,
+      "200": 1
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770198606945",
+    "date": "2026-02-04T09:50:06.945Z",
+    "user": "Anonyme",
+    "amount": 350,
+    "strategy": "max",
+    "success": true,
+    "breakdown": {
+      "50": 1,
+      "100": 3
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770198591927",
+    "date": "2026-02-04T09:49:51.927Z",
+    "user": "Anonyme",
+    "amount": 200,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "200": 1
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770198571884",
+    "date": "2026-02-04T09:49:31.884Z",
+    "user": "Anonyme",
+    "amount": 200,
+    "strategy": "max",
+    "success": true,
+    "breakdown": {
+      "100": 2
+    },
+    "remainder": 0,
+    "error": null
+  },
+  {
+    "id": "1770198571735",
+    "date": "2026-02-04T09:49:31.735Z",
+    "user": "Anonyme",
+    "amount": 200,
+    "strategy": "min",
+    "success": true,
+    "breakdown": {
+      "200": 1
+    },
+    "remainder": 0,
+    "error": null
+  }
+]

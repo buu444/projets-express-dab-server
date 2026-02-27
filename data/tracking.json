@@ -1,0 +1,16 @@
+[
+    {
+        "id": "1770303438228",
+        "userId": "u_user_001",
+        "date": "2026-02-05",
+        "energy": 5,
+        "motivation": 5,
+        "discipline": 5,
+        "mood": "Déprimé",
+        "addictions": {
+            "screenTime": 25,
+            "tobacco": 4,
+            "porn": true
+        }
+    }
+]
